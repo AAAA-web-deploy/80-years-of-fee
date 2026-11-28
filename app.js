@@ -14,7 +14,8 @@
   const buy=validURL(links.uniswap); $$('[data-buy]').forEach(a=>{if(buy){a.href=buy;a.target='_blank';a.rel='noopener noreferrer';}else{a.href='#tokenomics';a.title='View token details; trading link not announced';}});
   const address=typeof token.contractAddress==='string' && /^0x[0-9a-fA-F]{40}$/.test(token.contractAddress)?token.contractAddress:null;
   const copy=$('#copy-address'), status=$('#contract-status');
-  $('#contract-address').textContent=address||'Not announced';copy.disabled=!address;
+  const pending=typeof token.contractPlaceholder==='string'&&token.contractPlaceholder.trim()?token.contractPlaceholder.trim():'Not announced';
+  $('#contract-address').textContent=address||pending;copy.disabled=!address;
   copy.addEventListener('click',async()=>{if(!address)return;try{if(!navigator.clipboard)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(address);status.textContent='Contract address copied.';}catch{const t=document.createElement('textarea');t.value=address;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy');}catch{}t.remove();status.textContent=ok?'Contract address copied.':'Copy unavailable. Select the address and copy manually.';}});
   const nav=$('#site-nav'), menu=$('.menu-toggle'), navLinks=$('#nav-links'), sections=$$('main > section'), tabs=$$('#nav-links a');
   function toggle(open){navLinks.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close menu':'Open menu');}
